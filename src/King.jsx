@@ -57,12 +57,13 @@ class King extends Component {
 			})
 		})
 
-		if (props.status !== "check" && props.untouched && props.matrix[line][7].fig?.untouched) {
-			if (props.matrix[line][1].fig === null && props.matrix[line][2].fig === null && props.matrix[line][3].fig === null) {
+		if (props.status !== "check" && props.untouched && props.matrix[line][7].fig?.untouched ) {
+			if (props.matrix[line].slice(1, 4).every(cell => cell.fig === null) && !(props.color === "white" ? props.checkDirectionsBlack : props.checkDirectionsWhite).some(checkCell => checkCell.x*10+checkCell.y === line*10+3)){
 				freeCells.push({ x: line, y: 2 })
 			}
-			if (props.matrix[line][6].fig === null && props.matrix[line][5].fig === null) {
+			if (props.matrix[line].slice(5, 7).every(cell => cell.fig === null) && !(props.color === "white" ? props.checkDirectionsBlack : props.checkDirectionsWhite).some(checkCell => checkCell.x*10+checkCell.y === line*10+5)) {
 				freeCells.push({ x: line, y: 6 })
+				// console.log(!(props.color === "white" ? props.checkDirectionsBlack : props.checkDirectionsWhite).some(checkCell => checkCell.x*10+checkCell.y === line*10+5),props.color,props.checkDirectionsBlack,line*0+5)
 			}
 		}
 
